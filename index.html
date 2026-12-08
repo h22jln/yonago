@@ -599,6 +599,20 @@ body{background:var(--paper)}
 .wish-specs dt{color:var(--muted)}.wish-specs dd{margin:0;font-weight:650}
 .wish-product .wish-note{margin-bottom:24px}
 @media(max-width:700px){.wish-shopping{margin-bottom:48px}.wish-product{grid-template-columns:1fr;gap:20px;padding:20px}.wish-product img{max-height:320px}.wish-specs{grid-template-columns:84px minmax(0,1fr)}}
+.wish-cosmetics{max-width:920px;margin-top:48px}
+.wish-cosmetics h3{margin:0 0 20px;font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.06em}
+.wish-stores{display:grid;gap:16px}
+.wish-store{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:24px;padding:20px;border:1px solid var(--rule);border-radius:10px;background:#fbfaf6}
+.wish-store figure{margin:0}.wish-store img{display:block;width:100%;height:220px;object-fit:cover;border-radius:6px;background:#f2f1ec}
+.wish-store figcaption{margin-top:8px;color:var(--muted);font-size:11px;line-height:1.4}.wish-store figcaption a{color:inherit;text-underline-offset:3px}
+.wish-store h4{margin:0 0 12px;font-size:clamp(20px,2.5vw,28px);line-height:1.2;letter-spacing:-.04em}
+.wish-store p{margin:0 0 8px;font-size:14px;line-height:1.55}.wish-store .wish-links{margin-top:16px}
+.wish-store a[href^="tel:"]{color:var(--blue-dark);text-decoration:none}
+.wish-buy-list{width:100%;margin-top:24px;border-collapse:collapse;font-size:14px;text-align:left}
+.wish-buy-list th,.wish-buy-list td{padding:12px 8px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.5}
+.wish-buy-list th{font-size:12px;color:var(--muted);font-weight:700}.wish-buy-list td:first-child{font-weight:650}
+.wish-cosmetics-note{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:700px){.wish-cosmetics{margin-top:40px}.wish-store{grid-template-columns:1fr;gap:16px}.wish-store img{height:180px}.wish-buy-list th,.wish-buy-list td{padding:10px 4px}}
 .stay-line{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600}.day-banner .stay-line{font-size:13px;line-height:1.4}
 </style></head><body><a class="skip-link" href="#app">일정으로 바로 가기</a>
 <header class="site-head"><div class="shell top">
@@ -786,7 +800,14 @@ function renderWishlist() {
         <p class="wish-note">온라인 가격은 베이지·23.5cm 판매 사례입니다. 색상·사이즈·환율에 따라 실제 가격이 달라질 수 있어요.</p>
         <div class="wish-links"><a href="https://walking.asics.com/items/1242A018-001" target="_blank" rel="noopener noreferrer">아식스 상품 정보 ↗</a><a href="https://joshinweb.jp/outdoor/66665/4550457357845.html" target="_blank" rel="noopener noreferrer">온라인 가격 출처 ↗</a></div>
       </div>
-    </article></section>
+    </article>
+    <div class="wish-cosmetics"><h3>화장품 쇼핑</h3><div class="wish-stores">
+      <article class="wish-store"><figure><img src="https://joyurban.jp/yonagotakashimaya/wp-content/uploads/2021/08/190306-Yonago01.jpg" width="640" height="480" loading="lazy" decoding="async" alt="JU 요나고 다카시마야 1층 디올 화장품 매장"><figcaption>사진: <a href="https://joyurban.jp/yonagotakashimaya/floorguide/1f/" target="_blank" rel="noopener noreferrer">JU 요나고 다카시마야 층별 안내 ↗</a></figcaption></figure><div><h4>JU 요나고 다카시마야</h4><p>1층 디올·샤넬 화장품 매장 · 10:00–19:00</p><p>요나고역에서 도보 약 15분 · 요나고시 가쿠반초 1-30</p><p>디올 <a href="tel:+81859342727">0859-34-2727</a> · 샤넬 <a href="tel:+81859218327">0859-21-8327</a></p><div class="wish-links"><a href="https://joyurban.jp/yonagotakashimaya/floorguide/1f/" target="_blank" rel="noopener noreferrer">공식 층별 안내 ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=JU%E7%B1%B3%E5%AD%90%E9%AB%98%E5%B3%B6%E5%B1%8B" target="_blank" rel="noopener noreferrer">Google 지도 ↗</a></div></div></article>
+      <article class="wish-store"><figure><img src="https://prcdn.freetls.fastly.net/release_image/114019/19/114019-19-df5b07b7299525f76ae58d850a949d99-1200x628.png?auto=webp&amp;fit=bounds&amp;format=jpeg&amp;height=1260&amp;width=2400" width="1200" height="628" loading="lazy" decoding="async" alt="프루츠 개더링 요나고 신마치 텐마야점 매장 이미지"><figcaption>매장 이미지: <a href="https://prtimes.jp/main/html/rd/p/000000019.000114019.html" target="_blank" rel="noopener noreferrer">운영사 보도자료 ↗</a></figcaption></figure><div><h4>프루츠 개더링 요나고 신마치 텐마야점</h4><p>요나고 신마치 텐마야 1층 · 10:00–19:30</p><p>요나고시 니시후쿠바라 2-1-10</p><p>MAC·디올·슈에무라·질스튜어트 등 취급</p><p>전화 <a href="tel:+81859351181">0859-35-1181</a></p><div class="wish-links"><a href="https://fruitgathering.jp/shop/yonago_shinmachi_tenmaya/" target="_blank" rel="noopener noreferrer">공식 매장 안내 ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%82%AE%E3%83%A3%E3%82%B6%E3%83%AA%E3%83%B3%E3%82%B0%20%E7%B1%B3%E5%AD%90%E3%81%97%E3%82%93%E3%81%BE%E3%81%A1%E5%A4%A9%E6%BA%80%E5%B1%8B%E5%BA%97" target="_blank" rel="noopener noreferrer">Google 지도 ↗</a></div></div></article>
+    </div><table class="wish-buy-list"><thead><tr><th scope="col">찾을 제품</th><th scope="col">확인할 매장</th></tr></thead><tbody>
+      <tr><td>맥 쏘 내추럴 블러쉬</td><td>텐마야 1층 · 재고 확인</td></tr><tr><td>맥 605 허니러브</td><td>텐마야 1층 · 재고 확인</td></tr><tr><td>구찌 114 그레이스 시나몬</td><td>요나고 판매처 미확인</td></tr><tr><td>디올 449 당상트</td><td>다카시마야 1층 · 재고 확인</td></tr><tr><td>샤넬 오 드 블러쉬 라이트 핑크</td><td>다카시마야 1층 · 재고 확인</td></tr>
+    </tbody></table><p class="wish-cosmetics-note">MAC·디올·샤넬 브랜드 취급은 확인했지만 적어 둔 제품의 재고는 확인되지 않았습니다. 구찌 제품은 요나고 판매처도 미확인입니다.</p></div>
+    </section>
     ${heading('가보고 싶은 곳')}
     <div class="wish-list">${WISH_PLACES.map((place, index) => `
       <article class="wish-item">
