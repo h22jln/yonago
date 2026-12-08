@@ -587,6 +587,18 @@ body{background:var(--paper)}
 .wish-links a{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid #b8c7e7;border-radius:7px;color:var(--blue-dark);font-size:12px;font-weight:700;text-decoration:none}
 .wish-links a:hover{background:#e8edfa}
 @media(max-width:700px){.wish-item{grid-template-columns:1fr;gap:16px;padding:20px}.wish-number{font-size:38px}.wish-number small{display:inline;margin-left:12px}.wish-links a{width:100%}.nav button{line-height:1.15;word-break:keep-all}}
+.wish-shopping{margin:0 0 64px}
+.wish-product{display:grid;grid-template-columns:minmax(220px,320px) minmax(0,1fr);gap:32px;max-width:920px;padding:24px;border:1px solid var(--rule);border-radius:10px;background:#fbfaf6}
+.wish-product figure{margin:0}
+.wish-product img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#f2f1ec}
+.wish-product figcaption{margin-top:8px;color:var(--muted);font-size:11px}
+.wish-product figcaption a{color:inherit;text-underline-offset:3px}
+.wish-product h3{margin:0 0 8px;font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-.06em}
+.wish-product .wish-place{margin-bottom:24px}
+.wish-specs{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px 16px;margin:0 0 24px;font-size:14px;line-height:1.5}
+.wish-specs dt{color:var(--muted)}.wish-specs dd{margin:0;font-weight:650}
+.wish-product .wish-note{margin-bottom:24px}
+@media(max-width:700px){.wish-shopping{margin-bottom:48px}.wish-product{grid-template-columns:1fr;gap:20px;padding:20px}.wish-product img{max-height:320px}.wish-specs{grid-template-columns:84px minmax(0,1fr)}}
 .stay-line{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600}.day-banner .stay-line{font-size:13px;line-height:1.4}
 </style></head><body><a class="skip-link" href="#app">일정으로 바로 가기</a>
 <header class="site-head"><div class="shell top">
@@ -766,7 +778,16 @@ const WISH_PLACES = [{
 }];
 
 function renderWishlist() {
-  return `${heading('가보고 싶은 곳')}
+  return `<section class="wish-shopping" aria-label="사고 싶은 것">${heading('사고 싶은 것')}
+    <article class="wish-product">
+      <figure><img src="https://tshop.r10s.jp/asics-trading/cabinet/wwk/color/1242a018_001-1.jpg?fitin=720%3A720" width="720" height="720" loading="lazy" decoding="async" alt="검정색 아식스 라이프워커 W018 운동화"><figcaption>사진: <a href="https://item.rakuten.co.jp/asics-trading/astd-2431/" target="_blank" rel="noopener noreferrer">아식스상사 공식 판매점 ↗</a></figcaption></figure>
+      <div><h3>아식스 라이프워커 W018</h3><p class="wish-place">여성용 워킹화 · LIFEWALKER W018</p>
+        <dl class="wish-specs"><dt>품번</dt><dd>1242A018 · 사진 색상 001 블랙</dd><dt>공식 정가</dt><dd>¥8,690 (약 71,000원)</dd><dt>온라인 가격</dt><dd>¥6,550 예시 (약 53,500원)</dd><dt>색상</dt><dd>블랙 · 네이비 · 베이지 · 와인</dd><dt>발볼</dt><dd>3E 상당</dd></dl>
+        <p class="wish-note">온라인 가격은 베이지·23.5cm 판매 사례입니다. 색상·사이즈·환율에 따라 실제 가격이 달라질 수 있어요.</p>
+        <div class="wish-links"><a href="https://walking.asics.com/items/1242A018-001" target="_blank" rel="noopener noreferrer">아식스 상품 정보 ↗</a><a href="https://joshinweb.jp/outdoor/66665/4550457357845.html" target="_blank" rel="noopener noreferrer">온라인 가격 출처 ↗</a></div>
+      </div>
+    </article></section>
+    ${heading('가보고 싶은 곳')}
     <div class="wish-list">${WISH_PLACES.map((place, index) => `
       <article class="wish-item">
         <div class="wish-number">${String(index + 1).padStart(2, '0')}<small>YONAGO</small></div>
