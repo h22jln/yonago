@@ -108,7 +108,7 @@ a { color: var(--blue-dark); }
   .shell { width: calc(100% - 28px); }
   .top { min-height: 51px; }
   .brand { font-size: 20px; }
-  .nav { position: fixed; inset: auto 0 0; z-index: 6; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--paper); box-shadow: 0 -3px 12px #25281c0e; }
+  .nav { position: fixed; inset: auto 0 0; z-index: 6; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: var(--paper); box-shadow: 0 -3px 12px #25281c0e; }
   .nav button { flex-direction: column; min-height: 47px; padding: 3px 1px; gap: 3px; font-size: 10px; }
   .date-dock { margin-top: 13px; }
   .day-tabs button small { display: block; margin: 0 0 2px; font-size: 9px; }
@@ -617,7 +617,7 @@ body{background:var(--paper)}
 </style></head><body><a class="skip-link" href="#app">일정으로 바로 가기</a>
 <header class="site-head"><div class="shell top">
   <a class="brand" href="#cover" aria-label="요나고 플래너 표지">yonago<span>.note</span></a>
-  <nav class="nav" aria-label="여행 플래너 메뉴"><button type="button" data-view="schedule"><span>날짜별 일정</span></button><button type="button" data-view="events"><span>지역 이벤트</span></button><button type="button" data-view="overview"><span>전체 시간표</span></button><button type="button" data-view="wishlist"><span>가보고 싶은 곳</span></button></nav>
+  <nav class="nav" aria-label="여행 플래너 메뉴"><button type="button" data-view="schedule"><span>날짜별 일정</span></button><button type="button" data-view="events"><span>지역 이벤트</span></button><button type="button" data-view="overview"><span>전체 시간표</span></button><button type="button" data-view="wishlist"><span>가보고 싶은 곳</span></button><button type="button" data-view="shopping"><span>사고 싶은 것</span></button></nav>
 </div></header>
 <div class="shell">
   <div class="date-dock" id="dates"></div>
@@ -791,7 +791,7 @@ const WISH_PLACES = [{
   ]
 }];
 
-function renderWishlist() {
+function renderShopping() {
   return `<section class="wish-shopping" aria-label="사고 싶은 것">${heading('사고 싶은 것')}
     <article class="wish-product">
       <figure><img src="https://tshop.r10s.jp/asics-trading/cabinet/wwk/color/1242a018_001-1.jpg?fitin=720%3A720" width="720" height="720" loading="lazy" decoding="async" alt="검정색 아식스 라이프워커 W018 운동화"><figcaption>사진: <a href="https://item.rakuten.co.jp/asics-trading/astd-2431/" target="_blank" rel="noopener noreferrer">아식스상사 공식 판매점 ↗</a></figcaption></figure>
@@ -807,8 +807,11 @@ function renderWishlist() {
     </div><table class="wish-buy-list"><thead><tr><th scope="col">찾을 제품</th><th scope="col">확인할 매장</th></tr></thead><tbody>
       <tr><td>맥 쏘 내추럴 블러쉬</td><td>텐마야 1층 · 재고 확인</td></tr><tr><td>맥 605 허니러브</td><td>텐마야 1층 · 재고 확인</td></tr><tr><td>구찌 114 그레이스 시나몬</td><td>요나고 판매처 미확인</td></tr><tr><td>디올 449 당상트</td><td>다카시마야 1층 · 재고 확인</td></tr><tr><td>샤넬 오 드 블러쉬 라이트 핑크</td><td>다카시마야 1층 · 재고 확인</td></tr>
     </tbody></table><p class="wish-cosmetics-note">MAC·디올·샤넬 브랜드 취급은 확인했지만 적어 둔 제품의 재고는 확인되지 않았습니다. 구찌 제품은 요나고 판매처도 미확인입니다.</p></div>
-    </section>
-    ${heading('가보고 싶은 곳')}
+    </section>`;
+}
+
+function renderWishlist() {
+  return `${heading('가보고 싶은 곳')}
     <div class="wish-list">${WISH_PLACES.map((place, index) => `
       <article class="wish-item">
         <div class="wish-number">${String(index + 1).padStart(2, '0')}<small>YONAGO</small></div>
@@ -931,6 +934,8 @@ function render() {
     app.innerHTML = renderEvents();
   } else if (view === 'overview') {
     app.innerHTML = renderOverview();
+  } else if (view === 'shopping') {
+    app.innerHTML = renderShopping();
   } else {
     app.innerHTML = renderWishlist();
   }
